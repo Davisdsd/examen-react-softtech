@@ -1,12 +1,29 @@
+//tabulacionxd
 import { useState } from 'react'
 import ScannerCarousel from '../components/ScannerCarousel'
 import ProductCard from '../components/ProductCard'
 import { computers, printers } from '../data/products'
 import { disenoWeb } from '../assets/images.js'
 
+//aqui esta la pagina principal
 function Home() {
-  const [showAllPrinters, setShowAllPrinters] = useState(false)
-  const visiblePrinters = showAllPrinters ? printers : printers.slice(0, 6)
+  //esto es para mostrar las 3 impresoras que faltan
+  const [mostrarTodos, setMostrarTodos] = useState(false)
+  var impresorasVisibles = printers
+
+  if (!mostrarTodos) {
+    impresorasVisibles = printers.slice(0, 6)
+  }
+
+  var textoBoton = 'Mostrar 3 modelos más'
+
+  if (mostrarTodos) {
+    textoBoton = 'Mostrar menos'
+  }
+
+  function cambiarImpresoras() {
+    setMostrarTodos(!mostrarTodos)
+  }
 
   return (
     <>
@@ -36,20 +53,22 @@ function Home() {
           </div>
 
           <div className="row g-4">
-            {visiblePrinters.map((printer) => (
-              <div className="col-12 col-sm-6 col-lg-4" key={printer.id}>
-                <ProductCard product={printer} />
-              </div>
-            ))}
+            {impresorasVisibles.map(function (impresora) {
+              return (
+                <div className="col-12 col-sm-6 col-lg-4" key={impresora.id}>
+                  <ProductCard product={impresora} />
+                </div>
+              )
+            })}
           </div>
 
           <div className="text-center mt-4">
             <button
               type="button"
               className="btn btn-more"
-              onClick={() => setShowAllPrinters((value) => !value)}
+              onClick={cambiarImpresoras}
             >
-              {showAllPrinters ? 'Mostrar menos' : 'Mostrar 3 modelos más'}
+              {textoBoton}
             </button>
           </div>
         </div>
@@ -67,11 +86,13 @@ function Home() {
           </div>
 
           <div className="row g-4">
-            {computers.map((computer) => (
-              <div className="col-12 col-sm-6 col-lg-3" key={computer.id}>
-                <ProductCard product={computer} />
-              </div>
-            ))}
+            {computers.map(function (computadora) {
+              return (
+                <div className="col-12 col-sm-6 col-lg-3" key={computadora.id}>
+                  <ProductCard product={computadora} />
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>

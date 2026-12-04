@@ -1,16 +1,19 @@
-# React + Vite
+# Examen de React - SoftTech
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Hola profe, este es mi examen de la practica 7. Hice una pagina de una tienda que vende escaneres, impresoras y computadoras.
 
-Currently, two official plugins are available:
+## Como ejecutar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. npm install
+2. npm run dev
 
-## React Compiler
+## Que hice
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Un carrusel con 5 escaneres y su boton de comprar.
+- Agregue 3 impresoras mas con el boton "Mostrar 3 modelos mas".
+- La pagina de comprar con el formulario.
+- La pagina de venta con los datos del cliente.
 
-## Expanding the Oxlint configuration
+El link del repositorio es: https://github.com/Davisdsd/examen-react-softtech
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Perdon si algo esta desordenado, estoy aprendiendo xd.

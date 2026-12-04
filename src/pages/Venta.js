@@ -1,8 +1,19 @@
+//tabulacionxd
 import { Link, useLocation } from 'react-router-dom'
 
+//aqui muestro la venta que se hizo
 function Venta() {
-  const location = useLocation()
-  const venta = location.state || {}
+  //recibo los datos de la pagina de comprar
+  const ubicacion = useLocation()
+  var venta = ubicacion.state
+
+  if (!venta) {
+    venta = {}
+  }
+
+  //esto es para que el precio se vea con separadores xd
+  var precio = Number(venta.precio || 0)
+  var precioTexto = precio.toLocaleString('es-BO')
 
   return (
     <section className="sale-page">
@@ -20,8 +31,7 @@ function Venta() {
               <strong>Producto:</strong> {venta.producto || '—'}
             </p>
             <p className="sale-line">
-              <strong>Precio:</strong> Bs.{' '}
-              {Number(venta.precio || 0).toLocaleString('es-BO')}
+              <strong>Precio:</strong> Bs. {precioTexto}
             </p>
 
             <div className="sale-extra">

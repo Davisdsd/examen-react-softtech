@@ -1,4 +1,8 @@
+//tabulacionxd
 function Footer() {
+  //esto es el pie de la pagina
+  var anio = new Date().getFullYear()
+
   return (
     <footer className="site-footer">
       <div className="container">
@@ -28,8 +32,7 @@ function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          © {new Date().getFullYear()} SoftTech s.r.l. Todos los derechos
-          reservados.
+          © {anio} SoftTech s.r.l. Todos los derechos reservados.
         </div>
       </div>
     </footer>

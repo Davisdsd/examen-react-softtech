@@ -1,3 +1,4 @@
+//tabulacionxd
 import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -6,6 +7,8 @@ import Comprar from './pages/Comprar'
 import Venta from './pages/Venta'
 import './App.css'
 
+//aqui estan las rutas de la pagina
+//no se que hace el * pero lo deje porque funciona
 function App() {
   return (
     <div className="app-shell">

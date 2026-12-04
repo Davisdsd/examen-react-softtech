@@ -1,48 +1,57 @@
+//tabulacionxd
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { logo } from '../assets/images.js'
 
+//esto es el menu de arriba
 function Header() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const location = useLocation()
-  const isHome = location.pathname === '/'
+  const [menuAbierto, setMenuAbierto] = useState(false)
+  const ubicacion = useLocation()
+  var estaEnInicio = ubicacion.pathname === '/'
 
-  const closeMenu = () => setMenuOpen(false)
+  function cerrarMenu() {
+    setMenuAbierto(false)
+  }
+
+  function abrirMenu() {
+    setMenuAbierto(!menuAbierto)
+  }
 
   return (
     <header className="site-header">
       <div className="container d-flex align-items-center justify-content-between">
-        <Link to="/" className="brand-link" onClick={closeMenu}>
+        <Link to="/" className="brand-link" onClick={cerrarMenu}>
           <img src={logo} alt="SoftTech" className="brand-logo" />
         </Link>
 
+        {/* esto es para el celular xd */}
         <button
           type="button"
           className="menu-toggle d-md-none"
           aria-label="Abrir menú"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuAbierto}
+          onClick={abrirMenu}
         >
           <span />
           <span />
           <span />
         </button>
 
-        <nav className={`site-nav ${menuOpen ? 'is-open' : ''}`}>
-          {isHome ? (
+        <nav className={'site-nav ' + (menuAbierto ? 'is-open' : '')}>
+          {estaEnInicio ? (
             <>
-              <a href="#escaneres" onClick={closeMenu}>
+              <a href="#escaneres" onClick={cerrarMenu}>
                 Escáneres
               </a>
-              <a href="#impresoras" onClick={closeMenu}>
+              <a href="#impresoras" onClick={cerrarMenu}>
                 Impresoras
               </a>
-              <a href="#computadoras" onClick={closeMenu}>
+              <a href="#computadoras" onClick={cerrarMenu}>
                 Computadoras
               </a>
             </>
           ) : (
-            <Link to="/" onClick={closeMenu}>
+            <Link to="/" onClick={cerrarMenu}>
               Inicio
             </Link>
           )}

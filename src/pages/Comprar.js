@@ -1,32 +1,41 @@
+//tabulacionxd
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
+//esta es la pagina de comprar
 function Comprar() {
-  const navigate = useNavigate()
-  const [searchParams] = useSearchParams()
+  //esto es para ir a otra pagina
+  const navegar = useNavigate()
+  const [parametros] = useSearchParams()
 
-  const [form, setForm] = useState({
+  //aqui guardo los datos del cliente
+  const [formulario, setFormulario] = useState({
     nombre: '',
-    producto: searchParams.get('producto') || '',
-    precio: searchParams.get('precio') || '',
+    producto: parametros.get('producto') || '',
+    precio: parametros.get('precio') || '',
     fecha: new Date().toISOString().slice(0, 10),
     hora: new Date().toTimeString().slice(0, 5),
     vendedor: 'Oscar',
-    observaciones: 'Ninguno',
+    observaciones: 'Ninguno'
   })
 
-  const handleChange = (event) => {
-    const { name, value } = event.target
-    setForm((current) => ({ ...current, [name]: value }))
+  //esto lo saque de la practica
+  function cambiarFormulario(evento) {
+    var nombre = evento.target.name
+    var valor = evento.target.value
+    var nuevoFormulario = { ...formulario }
+    nuevoFormulario[nombre] = valor
+    setFormulario(nuevoFormulario)
   }
 
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    navigate('/venta', { state: { ...form } })
+  //sin el preventDefault se recarga la pagina xd
+  function aceptar(evento) {
+    evento.preventDefault()
+    navegar('/venta', { state: formulario })
   }
 
-  const cancelar = () => {
-    navigate('/')
+  function cancelar() {
+    navegar('/')
   }
 
   return (
@@ -35,7 +44,7 @@ function Comprar() {
         <div className="purchase-card">
           <div className="purchase-card-header">Datos del cliente</div>
 
-          <form className="purchase-form" onSubmit={handleSubmit}>
+          <form className="purchase-form" onSubmit={aceptar}>
             <div className="row mb-3 align-items-center">
               <label className="col-md-3 col-form-label" htmlFor="nombre">
                 Nombre completo
@@ -46,9 +55,9 @@ function Comprar() {
                   name="nombre"
                   type="text"
                   className="form-control"
-                  value={form.nombre}
-                  onChange={handleChange}
-                  placeholder="Perez Sandoval Pedro"
+                  value={formulario.nombre}
+                  onChange={cambiarFormulario}
+                  placeholder="David Arturo Torrez"
                   required
                 />
               </div>
@@ -64,8 +73,8 @@ function Comprar() {
                   name="producto"
                   type="text"
                   className="form-control"
-                  value={form.producto}
-                  onChange={handleChange}
+                  value={formulario.producto}
+                  onChange={cambiarFormulario}
                   placeholder="Escáner Fujitsu"
                   required
                 />
@@ -84,8 +93,8 @@ function Comprar() {
                   min="0"
                   step="0.01"
                   className="form-control"
-                  value={form.precio}
-                  onChange={handleChange}
+                  value={formulario.precio}
+                  onChange={cambiarFormulario}
                   placeholder="7000"
                   required
                 />
@@ -102,8 +111,8 @@ function Comprar() {
                   name="fecha"
                   type="date"
                   className="form-control"
-                  value={form.fecha}
-                  onChange={handleChange}
+                  value={formulario.fecha}
+                  onChange={cambiarFormulario}
                   required
                 />
               </div>
@@ -119,8 +128,8 @@ function Comprar() {
                   name="hora"
                   type="time"
                   className="form-control"
-                  value={form.hora}
-                  onChange={handleChange}
+                  value={formulario.hora}
+                  onChange={cambiarFormulario}
                   required
                 />
               </div>
@@ -136,8 +145,8 @@ function Comprar() {
                   name="vendedor"
                   type="text"
                   className="form-control"
-                  value={form.vendedor}
-                  onChange={handleChange}
+                  value={formulario.vendedor}
+                  onChange={cambiarFormulario}
                   placeholder="Oscar"
                   required
                 />
@@ -154,8 +163,8 @@ function Comprar() {
                   name="observaciones"
                   className="form-control"
                   rows="2"
-                  value={form.observaciones}
-                  onChange={handleChange}
+                  value={formulario.observaciones}
+                  onChange={cambiarFormulario}
                   placeholder="Ninguno"
                 />
               </div>

@@ -7,4 +7,4 @@ Enlace del proyecto en CodeSandbox (alternativo):
 https://codesandbox.io/p/sandbox/g9ctwk
 
 Proyecto: examen-react
-Alumno: Perez Sandoval Pedro
+Alumno: David Arturo Torrez

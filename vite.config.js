@@ -1,35 +1,39 @@
+//tabulacionxd
 import react from '@vitejs/plugin-react'
 import { defineConfig, transformWithOxc } from 'vite'
 
-function jsxInJs() {
+//esto lo copie de internet para que funcione el jsx en archivos .js
+//no se que es oxc pero si lo borro se rompe todo xd
+function jsxEnJs() {
   return {
     name: 'softtech:jsx-in-js',
     enforce: 'pre',
     async transform(code, id) {
-      const filename = id.split('?')[0]
-      if (!filename.includes('/src/') || !filename.endsWith('.js')) {
+      var archivo = id.split('?')[0]
+
+      if (!archivo.includes('/src/') || !archivo.endsWith('.js')) {
         return null
       }
 
-      const result = await transformWithOxc(code, filename, {
+      var resultado = await transformWithOxc(code, archivo, {
         lang: 'jsx',
         jsx: {
           runtime: 'automatic',
-          importSource: 'react',
+          importSource: 'react'
         },
-        sourcemap: true,
+        sourcemap: true
       })
 
-      return { code: result.code, map: result.map }
-    },
+      return { code: resultado.code, map: resultado.map }
+    }
   }
 }
 
-// https://vite.dev/config/
+//no tocar esto
 export default defineConfig({
-  plugins: [jsxInJs(), react({ include: /\.(js|jsx)$/ })],
+  plugins: [jsxEnJs(), react({ include: /\.(js|jsx)$/ })],
   optimizeDeps: {
     noDiscovery: true,
-    include: ['react', 'react-dom', 'react-dom/client', 'react-router-dom'],
-  },
+    include: ['react', 'react-dom', 'react-dom/client', 'react-router-dom']
+  }
 })
