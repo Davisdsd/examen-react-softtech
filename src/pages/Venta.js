@@ -1,4 +1,4 @@
-//tabulacionxd
+//t//tabulacionxd
 import { Link, useLocation } from 'react-router-dom'
 
 //aqui muestro la venta que se hizo

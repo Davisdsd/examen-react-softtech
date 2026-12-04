@@ -1,4 +1,4 @@
-//tabulacionxd
+//t//tabulacionxd
 import { useState } from 'react'
 import ScannerCarousel from '../components/ScannerCarousel'
 import ProductCard from '../components/ProductCard'
