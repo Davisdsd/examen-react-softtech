@@ -1,6 +1,9 @@
 EXAMEN FINAL - PROGRAMACIÓN WEB II (INF-122)
 
-Enlace público del proyecto en CodeSandbox:
+Enlace público del repositorio en GitHub:
+https://github.com/Davisdsd/examen-react-softtech
+
+Enlace del proyecto en CodeSandbox (alternativo):
 https://codesandbox.io/p/sandbox/g9ctwk
 
 Proyecto: examen-react
