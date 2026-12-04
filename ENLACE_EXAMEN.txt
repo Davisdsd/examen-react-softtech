@@ -1,0 +1,7 @@
+EXAMEN FINAL - PROGRAMACIÓN WEB II (INF-122)
+
+Enlace público del proyecto en CodeSandbox:
+https://codesandbox.io/p/sandbox/g9ctwk
+
+Proyecto: examen-react
+Alumno: Perez Sandoval Pedro
